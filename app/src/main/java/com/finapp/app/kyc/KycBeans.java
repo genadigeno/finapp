@@ -61,19 +61,13 @@ public class KycBeans {
      * {@code ORGANISATION} customer's verification opens as a {@code KYB} case.
      */
     @Bean
-    com.finapp.kyc.CaseKindResolver<Connection> caseKindResolver(
-            PartyStore<Connection> partyStore) {
+    com.finapp.kyc.CaseKindResolver<Connection> caseKindResolver(PartyStore<Connection> partyStore) {
         return (unitOfWork, customerId) ->
-                partyStore
-                        .kindOfCustomer(unitOfWork, com.finapp.party.CustomerId.of(customerId))
-                        .map(
-                                kind ->
-                                        kind == com.finapp.party.PartyKind.ORGANISATION
+                partyStore.kindOfCustomer(unitOfWork, com.finapp.party.CustomerId.of(customerId))
+                        .map(kind -> kind == com.finapp.party.PartyKind.ORGANISATION
                                                 ? com.finapp.kyc.KycCaseKind.KYB
                                                 : com.finapp.kyc.KycCaseKind.KYC)
-                        .orElseThrow(
-                                () ->
-                                        new IllegalStateException(
+                        .orElseThrow(() -> new IllegalStateException(
                                                 "no party behind customer " + customerId
                                                         + ": the consumer runs after the"
                                                         + " registration that created the"
@@ -201,8 +195,7 @@ public class KycBeans {
      * of a bean rather than a flag.
      */
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     com.finapp.kyc.IdentityVerificationAdapter identityVerificationAdapter(
             @Value("${finapp.kyc.provider.url}") java.net.URI providerUrl,
             @Value("${finapp.kyc.provider.timeout:PT2S}") java.time.Duration timeout) {
@@ -210,8 +203,7 @@ public class KycBeans {
     }
 
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     com.finapp.kyc.DocumentVerificationAdapter documentVerificationAdapter(
             @Value("${finapp.kyc.provider.url}") java.net.URI providerUrl,
             @Value("${finapp.kyc.provider.timeout:PT2S}") java.time.Duration timeout) {
@@ -225,8 +217,7 @@ public class KycBeans {
      * deployment carries none of them.
      */
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     com.finapp.kyc.ScreeningAdapter sanctionsScreeningAdapter(
             @Value("${finapp.kyc.provider.url}") java.net.URI providerUrl,
             @Value("${finapp.kyc.provider.timeout:PT2S}") java.time.Duration timeout) {
@@ -234,8 +225,7 @@ public class KycBeans {
     }
 
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     com.finapp.kyc.ScreeningAdapter pepScreeningAdapter(
             @Value("${finapp.kyc.provider.url}") java.net.URI providerUrl,
             @Value("${finapp.kyc.provider.timeout:PT2S}") java.time.Duration timeout) {
@@ -243,8 +233,7 @@ public class KycBeans {
     }
 
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     com.finapp.kyc.ScreeningAdapter adverseMediaScreeningAdapter(
             @Value("${finapp.kyc.provider.url}") java.net.URI providerUrl,
             @Value("${finapp.kyc.provider.timeout:PT2S}") java.time.Duration timeout) {
@@ -288,8 +277,7 @@ public class KycBeans {
 
     /** The assessment and its routing — shared by the run and the callback door (P2-TSK-011). */
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     CaseAssessment caseAssessment(
             KycCaseStore<Connection> kycCaseStore,
             com.finapp.kyc.CheckStore<Connection> checkStore,
@@ -316,8 +304,7 @@ public class KycBeans {
 
     /** The one audit-and-counter trail for check outcomes, whichever door they arrive through. */
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     CheckOutcomeTrail checkOutcomeTrail(
             AuditWriter<Connection> auditWriter,
             IdGenerator idGenerator,
@@ -327,8 +314,7 @@ public class KycBeans {
     }
 
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     VerificationRunService verificationRunService(
             KycCaseStore<Connection> kycCaseStore,
             com.finapp.kyc.CheckStore<Connection> checkStore,
@@ -364,11 +350,9 @@ public class KycBeans {
      * ({@code CallbackKey}'s javadoc carries the reckoning).
      */
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     com.finapp.kyc.CallbackSignature callbackSignature(
-            @Value("${finapp.kyc.callback.key:" + MfaKey.MARKED_LOCAL_DEFAULT + "}")
-                    String configuredKey,
+            @Value("${finapp.kyc.callback.key:" + MfaKey.MARKED_LOCAL_DEFAULT + "}") String configuredKey,
             Environment environment,
             java.time.Clock clock) {
         boolean loopback = DatabaseEndpoint.isEntirelyLoopback(DatabaseEndpoint.url(environment));
@@ -379,8 +363,7 @@ public class KycBeans {
     }
 
     @Bean
-    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
-            "finapp.kyc.provider.url")
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnProperty("finapp.kyc.provider.url")
     ProviderCallbackService providerCallbackService(
             com.finapp.kyc.CheckStore<Connection> checkStore,
             com.finapp.kyc.CallbackSignature callbackSignature,
@@ -536,21 +519,14 @@ public class KycBeans {
             com.finapp.consent.ConsentGate<Connection> consentGate) {
         return (unitOfWork, customerId) -> {
             com.finapp.party.PartyId party =
-                    partyStore
-                            .partyOfCustomer(
-                                    unitOfWork, com.finapp.party.CustomerId.of(customerId))
-                            .orElseThrow(
-                                    () ->
-                                            new IllegalStateException(
+                    partyStore.partyOfCustomer(unitOfWork, com.finapp.party.CustomerId.of(customerId))
+                            .orElseThrow(() -> new IllegalStateException(
                                                     "party.CustomerOpened names customer "
                                                             + customerId
                                                             + " but no customer row exists; the"
                                                             + " event commits with the row, so"
                                                             + " this is a broken invariant"));
-            return consentGate.permits(
-                    unitOfWork,
-                    party.value(),
-                    com.finapp.consent.ConsentPurpose.KYC_PROCESSING);
+            return consentGate.permits(unitOfWork, party.value(), com.finapp.consent.ConsentPurpose.KYC_PROCESSING);
         };
     }
 
