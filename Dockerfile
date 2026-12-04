@@ -16,7 +16,7 @@
 
 # The builder: a JDK only to run the Spring Boot jar's own extractor. The jar is built by Gradle outside the image,
 # so no build tool and no source ever enter a stage.
-FROM eclipse-temurin:21.0.13_9-jdk-noble@sha256:114cabb73033ca4ce7ceec3deb62396bc1b716282bae051ed3c1d82e38fcab2d AS builder
+FROM eclipse-temurin:21.0.13.1_2-jdk-noble@sha256:5f9489c60984e9715afba8e7da353e9d78d2a38c0517662f5cc29fc8094efe1f AS builder
 ARG JAR
 ARG SOURCE_DATE_EPOCH
 WORKDIR /workspace
